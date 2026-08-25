@@ -20,8 +20,9 @@ class Markmax < Formula
   service do
     run [opt_bin/"markmax-sync"]
     keep_alive true
-    log_path "/tmp/markmax.log"
-    error_log_path "/tmp/markmax.log"
+    # Homebrew 规范日志位置：$(brew --prefix)/var/log/markmax.log
+    log_path var/"log/markmax.log"
+    error_log_path var/"log/markmax.log"
     require_root false
   end
 
@@ -30,6 +31,7 @@ class Markmax < Formula
       首次使用请先在终端完成配置：markmax-sync --config
       然后可常驻后台：brew services start markmax
       （文件变更即时同步 + 每 3 分钟定时同步）
+      日志：$(brew --prefix)/var/log/markmax.log
     EOS
   end
 end

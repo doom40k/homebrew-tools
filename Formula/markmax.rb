@@ -5,11 +5,11 @@ class Markmax < Formula
 
   # CI 预编译二进制，免本地 Rust 编译（.github/workflows/release.yml 产出）
   on_arm do
-    url "https://github.com/doom40k/markmax/releases/download/v0.1.10/markmax-sync-v0.1.9-aarch64-apple-darwin.tar.gz"
+    url "https://github.com/doom40k/markmax/releases/download/v0.1.10/markmax-sync-v0.1.10-aarch64-apple-darwin.tar.gz"
     sha256 "98224ea23b1ff8e65ae247fe830d8228933c90881863490a2f44f7a5be8c77c9"
   end
   on_intel do
-    url "https://github.com/doom40k/markmax/releases/download/v0.1.10/markmax-sync-v0.1.9-x86_64-apple-darwin.tar.gz"
+    url "https://github.com/doom40k/markmax/releases/download/v0.1.10/markmax-sync-v0.1.10-x86_64-apple-darwin.tar.gz"
     sha256 "73359def5572f20f6b745567e3796daccb0970ab1517f51cb94d7b8300f2b5ab"
   end
 

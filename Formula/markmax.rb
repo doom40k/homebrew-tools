@@ -1,16 +1,20 @@
 class Markmax < Formula
   desc "markmax 书签同步 CLI（本机缓存 + 服务端双向同步）"
   homepage "https://github.com/doom40k/markmax"
-  url "https://github.com/doom40k/markmax/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "5339bb536d59559f3f8aabbe2dffcd854152da234f5aa03d0bba09fed6891c31"
+  version "0.1.0"
 
-  depends_on "rust" => :build
+  # CI 预编译二进制，免本地 Rust 编译（.github/workflows/release.yml 产出）
+  on_arm do
+    url "https://github.com/doom40k/markmax/releases/download/v0.1.0/markmax-sync-v0.1.0-aarch64-apple-darwin.tar.gz"
+    sha256 "d75711d40ce45e94c0f7ac11487082a438492d0603501c18a2dc69c061c34ba6"
+  end
+  on_intel do
+    url "https://github.com/doom40k/markmax/releases/download/v0.1.0/markmax-sync-v0.1.0-x86_64-apple-darwin.tar.gz"
+    sha256 "c28f42eb626d95694d6a47898ee53be11e90b082d5ba89d0ff74105bcdc73206"
+  end
 
   def install
-    # CLI crate 位于仓库 cli/ 子目录（仓库根无 workspace）
-    cd "cli" do
-      system "cargo", "install", *std_cargo_args
-    end
+    bin.install "markmax-sync"
   end
 
   service do
